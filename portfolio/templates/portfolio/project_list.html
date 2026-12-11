@@ -1,0 +1,23 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <div class="eyebrow mb-2">Portfolio</div>
+    <h1>Projects</h1>
+    <p class="lead-muted mb-0" style="max-width: 680px;">
+      Everything I built in my Artificial Intelligence course at Baylor: chatbots, AI agents, automation,
+      machine learning, generative media, and web development.
+    </p>
+  </div>
+</header>
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      {% for project in projects %}
+        <div class="col-md-6 col-lg-4">{% include "portfolio/_project_card.html" %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block content %}
+
+<!-- 1. Project Title and 2. One Sentence Summary -->
+<header class="page-header">
+  <div class="container">
+    <a href="{% url 'project_list' %}" class="text-decoration-none small fw-semibold"><i class="bi bi-arrow-left"></i> All projects</a>
+    <div class="eyebrow mt-3 mb-2">{{ project.category }}</div>
+    <h1>{{ project.title }}</h1>
+    <p class="lead-muted mb-0" style="max-width: 720px;">{{ project.summary }}</p>
+    {% if project.demo_link %}
+      <a href="{{ project.demo_link }}" target="_blank" class="btn btn-purple mt-4"><i class="bi bi-box-arrow-up-right"></i> {{ project.demo_label|default:"View Demo" }}</a>
+      <div class="small mt-2"><a href="{{ project.demo_link }}" target="_blank">{{ project.demo_link }}</a></div>
+    {% endif %}
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-8">
+
+        <!-- 9. Screenshot or Visual -->
+        <div class="project-visual mb-5">
+          {% if project.video %}
+            <video controls playsinline preload="metadata" style="width:100%; display:block; background:#000;"
+                   {% if project.image %}poster="{% static project.image %}"{% endif %}>
+              <source src="{% static project.video %}" type="video/mp4">
+            </video>
+          {% elif project.image %}
+            <img src="{% static project.image %}" alt="{{ project.title }} visual">
+          {% else %}
+            <div class="visual-placeholder">
+              <i class="bi {{ project.icon }}" style="font-size: 3rem;"></i>
+              <div class="mt-2 small">Screenshot coming soon</div>
+            </div>
+          {% endif %}
+          {% if project.image_caption %}<div class="visual-caption">{{ project.image_caption }}</div>{% endif %}
+        </div>
+
+        <!-- 3. Business Problem -->
+        <div class="detail-section">
+          <div class="num">01 &middot; BUSINESS PROBLEM</div>
+          <h2>The problem</h2>
+          {{ project.business_problem|linebreaks }}
+        </div>
+
+        <!-- 5. Key Features -->
+        <div class="detail-section">
+          <div class="num">02 &middot; KEY FEATURES</div>
+          <h2>What it does</h2>
+          <ul class="feature-list">
+            {% for feature in project.features_list %}<li>{{ feature }}</li>{% endfor %}
+          </ul>
+        </div>
+
+        {% if project.extra_image %}
+        <div class="project-visual mb-5">
+          <img src="{% static project.extra_image %}" alt="{{ project.title }} diagram">
+          {% if project.extra_image_caption %}<div class="visual-caption">{{ project.extra_image_caption }}</div>{% endif %}
+        </div>
+        {% endif %}
+
+        <!-- 6. Your Role / Contribution -->
+        <div class="detail-section">
+          <div class="num">03 &middot; MY ROLE</div>
+          <h2>My role and contribution</h2>
+          {{ project.role|linebreaks }}
+        </div>
+
+        <!-- 7. Biggest Challenge -->
+        <div class="detail-section">
+          <div class="num">04 &middot; CHALLENGE</div>
+          <h2>Biggest challenge</h2>
+          {{ project.challenges|linebreaks }}
+        </div>
+
+        <!-- 8. What You Learned -->
+        <div class="detail-section card-clean" style="background: var(--lavender);">
+          <div class="num">05 &middot; REFLECTION</div>
+          <h2>What I learned</h2>
+          {{ project.lessons_learned|linebreaks }}
+        </div>
+      </div>
+
+      <!-- Side panel: 4. Tools Used and 10. GitHub / Demo Link -->
+      <div class="col-lg-4">
+        <div class="card-clean sticky-side">
+          <div class="side-label mb-2">Category</div>
+          <p>{{ project.category }}</p>
+
+          <div class="side-label mb-2">Tools used</div>
+          <div class="mb-3">
+            {% for tool in project.tools_list %}<span class="chip">{{ tool }}</span>{% endfor %}
+          </div>
+
+          <div class="side-label mb-2">Links</div>
+          {% if project.github_link %}
+            <a href="{{ project.github_link }}" target="_blank" class="btn btn-purple w-100 mb-2"><i class="bi bi-github"></i> View on GitHub</a>
+          {% endif %}
+          {% if project.demo_link %}
+            <a href="{{ project.demo_link }}" target="_blank" class="btn btn-outline-purple w-100 mb-2"><i class="bi bi-box-arrow-up-right"></i> {{ project.demo_label|default:"View Demo" }}</a>
+          {% endif %}
+          {% if not project.github_link and not project.demo_link %}
+            <p class="text-muted small mb-0">{% if project.video %}Watch the full video on this page.{% else %}Demo available during my interview.{% endif %}</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Previous / next navigation -->
+    <div class="d-flex justify-content-between border-top pt-4 mt-4">
+      <div>{% if previous_project %}<a href="{{ previous_project.get_absolute_url }}" class="text-decoration-none fw-semibold"><i class="bi bi-arrow-left"></i> {{ previous_project.title }}</a>{% endif %}</div>
+      <div>{% if next_project %}<a href="{{ next_project.get_absolute_url }}" class="text-decoration-none fw-semibold">{{ next_project.title }} <i class="bi bi-arrow-right"></i></a>{% endif %}</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

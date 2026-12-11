@@ -1,0 +1,27 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Inbox{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <div class="eyebrow mb-2">Private</div>
+    <h1>Inbox</h1>
+    <p class="lead-muted mb-0">Messages sent through the Contact page. Only you can see this page because you are logged in.</p>
+  </div>
+</header>
+<section class="section">
+  <div class="container" style="max-width: 900px;">
+    {% for msg in contact_messages %}
+      <div class="card-clean mb-3" style="height: auto;">
+        <div class="d-flex justify-content-between flex-wrap">
+          <div class="fw-semibold">{{ msg.subject }}</div>
+          <div class="text-muted small">{{ msg.created_at|date:"M j, Y g:i A" }}</div>
+        </div>
+        <div class="small mb-2">{{ msg.name }} &middot; <a href="mailto:{{ msg.email }}">{{ msg.email }}</a></div>
+        <div>{{ msg.message|linebreaks }}</div>
+      </div>
+    {% empty %}
+      <p class="text-muted">No messages yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}Resume{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container d-flex justify-content-between align-items-end flex-wrap gap-3">
+    <div>
+      <div class="eyebrow mb-2">Resume</div>
+      <h1 class="mb-0">{{ owner.full_name }}</h1>
+      <p class="lead-muted mb-0">{{ owner.location }} &middot; <a href="mailto:{{ owner.email }}">{{ owner.email }}</a></p>
+    </div>
+    <a href="{% static 'portfolio/resume/Isabella_Rugani_Resume.pdf' %}" download class="btn btn-purple"><i class="bi bi-download"></i> Download PDF</a>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container" style="max-width: 900px;">
+
+    <h2 class="mb-3">Career Profile</h2>
+    <div class="card-clean mb-5">
+      <p class="mb-0">
+        Analytical marketing candidate with an information systems background and strong business insight.
+        Brings a blend of strategic thinking, technical problem solving, and clear communication to complex
+        business challenges. Graduating May 2027 and seeking a full time role to apply analytics, technology,
+        and marketing skills to drive measurable business impact.
+      </p>
+    </div>
+
+    <h2 class="mb-3">Education</h2>
+    <div class="card-clean mb-5">
+      {% for item in education %}{% include "portfolio/_resume_item.html" %}{% endfor %}
+    </div>
+
+    <h2 class="mb-3">Experience</h2>
+    <div class="card-clean mb-5">
+      {% for item in work %}{% include "portfolio/_resume_item.html" %}{% endfor %}
+    </div>
+
+    <h2 class="mb-3">Additional</h2>
+    <div class="card-clean mb-5">
+      {% for item in leadership %}{% include "portfolio/_resume_item.html" %}{% endfor %}
+    </div>
+
+    <h2 class="mb-3">Skills</h2>
+    <div class="card-clean">
+      {% for skill in skills %}<span class="chip">{{ skill.name }}</span>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

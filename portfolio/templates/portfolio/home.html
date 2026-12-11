@@ -1,0 +1,67 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-7">
+        <div class="eyebrow mb-3">Marketing &bull; Technology &bull; AI</div>
+        <h1 class="mb-4">Hi, I'm <span>Bella Rugani.</span></h1>
+        <p class="lead-muted mb-4">
+          I'm a senior at Baylor University double majoring in Management Information Systems and Marketing.
+          I like building things that connect the business side and the technical side, from AI agents
+          that automate real workflows to web apps for real clients.
+        </p>
+        <p class="lead-muted mb-4">
+          This portfolio shows what I built in my Artificial Intelligence course this semester.
+        </p>
+        <a href="{% url 'project_list' %}" class="btn btn-purple me-2 mb-2">See My Projects</a>
+        <a href="{% url 'resume' %}" class="btn btn-outline-purple mb-2">View My Resume</a>
+      </div>
+      <div class="col-lg-4 offset-lg-1">
+        <img src="{% static 'portfolio/img/headshot.jpg' %}" alt="Bella Rugani" class="headshot">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-soft py-5">
+  <div class="container">
+    <div class="row text-center gy-4">
+      <div class="col-6 col-md-3"><div class="stat-number">{{ project_count }}</div><div class="stat-label">Portfolio projects</div></div>
+      <div class="col-6 col-md-3"><div class="stat-number">2</div><div class="stat-label">Majors: MIS and Marketing</div></div>
+      <div class="col-6 col-md-3"><div class="stat-number">97.8%</div><div class="stat-label">Top ML model accuracy</div></div>
+      <div class="col-6 col-md-3"><div class="stat-number">2027</div><div class="stat-label">Graduating in May</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+      <div>
+        <div class="eyebrow mb-2">Featured work</div>
+        <h2 class="mb-0">A few projects I'm proud of</h2>
+      </div>
+      <a href="{% url 'project_list' %}" class="fw-semibold text-decoration-none">All projects <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+      {% for project in featured %}
+        <div class="col-md-6 col-lg-4">{% include "portfolio/_project_card.html" %}</div>
+      {% empty %}
+        <p class="text-muted">Projects will show here once they are added in the admin.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container text-center" style="max-width: 720px;">
+    <h2 class="mb-3">Let's talk</h2>
+    <p class="lead-muted mb-4">I'm looking for full time marketing roles starting after graduation in May 2027, especially where marketing meets data and technology.</p>
+    <a href="{% url 'contact' %}" class="btn btn-purple">Get in Touch</a>
+  </div>
+</section>
+{% endblock %}

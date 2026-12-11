@@ -1,0 +1,12 @@
+<div class="resume-item">
+  <div class="d-flex justify-content-between flex-wrap gap-2">
+    <div>
+      <div class="fw-semibold fs-5" style="color: var(--purple-dark);">{{ item.title }}</div>
+      <div>{{ item.organization }}{% if item.location %} &middot; {{ item.location }}{% endif %}</div>
+    </div>
+    <div class="dates">{{ item.dates }}</div>
+  </div>
+  {% if item.details_list %}
+    <ul>{% for line in item.details_list %}<li>{{ line }}</li>{% endfor %}</ul>
+  {% endif %}
+</div>

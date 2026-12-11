@@ -1,0 +1,73 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}About{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <div class="eyebrow mb-2">About me</div>
+    <h1>Marketing brain, systems mindset</h1>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-4">
+        <img src="{% static 'portfolio/img/headshot.jpg' %}" alt="Bella Rugani" class="headshot">
+      </div>
+      <div class="col-lg-7 offset-lg-1">
+        <p class="fs-5">
+          I'm Bella, a senior at Baylor University's Hankamer School of Business double majoring in
+          Management Information Systems and Marketing. I graduate in May 2027 and I'm originally from Fairfield, Connecticut.
+        </p>
+        <p>
+          Marketing taught me to start with the customer: what they need, what they care about, and how to
+          reach them. MIS taught me how the systems behind a business actually work, from databases and
+          programming to systems analysis. I like being the person who can sit in both rooms and translate
+          between them.
+        </p>
+        <p>
+          This semester, my Artificial Intelligence course pushed that further. I built AI agents in n8n and
+          LangChain, trained a machine learning model with scikit-learn, created an AI generated movie trailer,
+          and built a full Django web app for a real client. Every project started with a business problem first
+          and the technology second.
+        </p>
+        <p>
+          Outside of class, I'm a marketing intern at KPS Global, where I've filmed a companywide video, written
+          and SEO optimized blog content, and designed the 2027 customer calendar. My team also won the company's
+          Innovation Challenge. I also studied abroad at Maastricht University in the Netherlands in fall 2025,
+          focusing on international business, marketing strategy, and global management.
+        </p>
+        <p>
+          On campus, I'm Vice President of the Driving Club at Baylor, where I've grown event participation by 30%
+          and built partnerships with three sponsors. I'm also the Think Pink Tabling Chair for Zeta Tau Alpha, a member
+          of Women in Business, and a McBride Worldwide Ambassador, and I've volunteered 100+ hours with SASO and other
+          local organizations.
+        </p>
+
+        <div class="row g-3 mt-4">
+          <div class="col-sm-6">
+            <div class="card-clean">
+              <i class="bi bi-megaphone fs-3 text-purple" style="color: var(--purple);"></i>
+              <h3 class="fs-5 mt-2">Marketing</h3>
+              <p class="mb-0 text-muted small">SEO, social media planning, content, graphic design, photography, and videography.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card-clean">
+              <i class="bi bi-cpu fs-3" style="color: var(--purple);"></i>
+              <h3 class="fs-5 mt-2">Technology</h3>
+              <p class="mb-0 text-muted small">Python, Django, databases, AI agents, workflow automation, and machine learning.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <a href="{% url 'project_list' %}" class="btn btn-purple me-2">See My Work</a>
+          <a href="{% url 'contact' %}" class="btn btn-outline-purple">Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

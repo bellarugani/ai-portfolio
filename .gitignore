@@ -1,0 +1,10 @@
+# Never upload these to GitHub
+.env
+*.sqlite3
+__pycache__/
+*.pyc
+portfoliovenv/
+venv/
+.venv/
+staticfiles/
+.DS_Store

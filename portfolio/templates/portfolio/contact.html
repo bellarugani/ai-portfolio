@@ -1,0 +1,47 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <div class="eyebrow mb-2">Contact</div>
+    <h1>Let's connect</h1>
+    <p class="lead-muted mb-0">Questions about my work, an opportunity, or just want to say hi? Send me a note.</p>
+  </div>
+</header>
+<section class="section">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-7">
+        <div class="card-clean">
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-success border-0" style="background: var(--lavender); color: var(--purple-dark);">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+              <div class="mb-3">
+                <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+              </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-purple">Send Message</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-4 offset-lg-1">
+        <div class="side-label mb-2">Email</div>
+        <p><a href="mailto:{{ owner.email }}">{{ owner.email }}</a></p>
+        <div class="side-label mb-2">LinkedIn</div>
+        <p><a href="{{ owner.linkedin }}" target="_blank">View my profile</a></p>
+        <div class="side-label mb-2">GitHub</div>
+        <p><a href="{{ owner.github }}" target="_blank">See my code</a></p>
+        <div class="side-label mb-2">Location</div>
+        <p>{{ owner.location }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

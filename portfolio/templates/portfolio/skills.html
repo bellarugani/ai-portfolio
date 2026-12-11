@@ -1,0 +1,30 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Skills{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <div class="eyebrow mb-2">What I bring</div>
+    <h1>Skills</h1>
+    <p class="lead-muted mb-0" style="max-width: 680px;">A mix of technical skills from MIS and my AI course, and business skills from marketing and my internship.</p>
+  </div>
+</header>
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      {% for category, skill_list in grouped_skills.items %}
+        <div class="col-md-6">
+          <div class="card-clean">
+            <h2 class="fs-3 mb-3">{{ category }}</h2>
+            {% for skill in skill_list %}
+              <div class="py-2 {% if not forloop.last %}border-bottom{% endif %}" style="border-color: var(--lavender) !important;">
+                <div class="fw-semibold">{{ skill.name }}</div>
+                {% if skill.description %}<div class="text-muted small">{{ skill.description }}</div>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
